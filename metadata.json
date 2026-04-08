@@ -1,0 +1,8 @@
+{
+  "name": "BI Explorer Pro_2.5",
+  "description": "A premium multi-tenant SaaS platform for Power BI Embedded and Public link management, featuring governance, white-labeling, and AI-driven insights.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>BI Explorer Pro</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="512x512" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    <meta name="theme-color" content="#0ea5e9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+  <body class="bg-slate-950 text-slate-100 transition-colors duration-300">
+    <div id="root"></div>
+    <div id="emergency-error" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#020617; color:#f43f5e; padding:20px; font-family:monospace; z-index:9999; overflow:auto;">
+      <h1 style="font-size:24px; margin-bottom:20px;">⚠️ Erro Crítico de Inicialização</h1>
+      <p style="color:#94a3b8; margin-bottom:10px;">O aplicativo não pôde ser carregado. Detalhes do erro:</p>
+      <pre id="error-details" style="background:#0f172a; padding:15px; border-radius:8px; border:1px solid #1e293b; white-space:pre-wrap;"></pre>
+      <button onclick="window.location.reload()" style="margin-top:20px; padding:10px 20px; background:#0ea5e9; color:white; border:none; border-radius:6px; cursor:pointer;">Tentar Novamente</button>
+    </div>
+    <script>
+      window.onerror = function(message, source, lineno, colno, error) {
+        const details = document.getElementById('error-details');
+        const container = document.getElementById('emergency-error');
+        if (details && container) {
+          details.textContent = message + '\n\nSource: ' + source + '\nLine: ' + lineno + ':' + colno + '\n\nStack:\n' + (error ? error.stack : 'N/A');
+          container.style.display = 'block';
+        }
+      };
+      window.addEventListener('unhandledrejection', function(event) {
+        const details = document.getElementById('error-details');
+        const container = document.getElementById('emergency-error');
+        if (details && container) {
+          details.textContent = 'Unhandled Rejection: ' + event.reason;
+          container.style.display = 'block';
+        }
+      });
+      setTimeout(function() {
+        if (!window.BI_EXPLORER_LOADED && !document.getElementById('emergency-error').style.display) {
+          console.warn('App did not load within 10 seconds.');
+        }
+      }, 10000);
+    </script>
+  <script type="module" src="/main.tsx"></script>
+</body>
+</html>
